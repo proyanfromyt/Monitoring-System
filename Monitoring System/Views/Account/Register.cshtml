@@ -1,0 +1,51 @@
+﻿@model MonitoringSystem.Models.User
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="register-card">
+    <!-- Left: Logo -->
+    <div class="logo-container">
+        <img src="~/images/ctu-logo.png" alt="CTU Logo" />
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Right: Form -->
+    <div class="form-side">
+        <h4>Create your account</h4>
+        <form asp-action="Register" method="post">
+            <div class="mb-3">
+                <select asp-for="Role" class="form-select" required>
+                    <option value="">Select Role</option>
+                    <option>Student</option>
+                    <option>Company</option>
+                    <option>Admin</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Username" type="text" class="form-control" placeholder="Username" required />
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Email" type="email" class="form-control" placeholder="Email" required />
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Password" type="password" class="form-control" placeholder="Password" required />
+            </div>
+
+            <button type="submit" class="btn-ctu mb-3">Register</button>
+
+            <div class="text-center">
+                <small>Already have an account? <a asp-action="Login">Sign In</a></small>
+            </div>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success mt-3 text-center">@ViewBag.Message</div>
+            }
+        </form>
+    </div>
+</div>

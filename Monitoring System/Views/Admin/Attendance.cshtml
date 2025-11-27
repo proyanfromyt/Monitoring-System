@@ -1,0 +1,153 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Attendance";
+}
+<div class="attendance-panel">
+    <h6 class="fw-bold mb-3">Attendance List</h6>
+
+    <!-- Filters -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <label class="fw-semibold small">Search by name</label>
+            <input class="form-control" id="searchName" placeholder="Type name..." onkeyup="filterAttendance()">
+        </div>
+
+        <div class="col-md-4">
+            <label class="fw-semibold small">Company</label>
+            <select class="form-select" id="filterCompany" onchange="filterAttendance()">
+                <option value="">All Companies</option>
+                <option>ABC Corporation</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="fw-semibold small">School Year</label>
+            <select class="form-select" id="filterYear" onchange="filterAttendance()">
+                <option value="">All Years</option>
+                <option>2025</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="table attendance-table" id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Company</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Status</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>John Smith</td>
+                    <td>ABC Corporation</td>
+                    <td>07:30</td>
+                    <td>17:30</td>
+                    <td>Present</td>
+                    <td class="text-center">
+                        <button class="btn-edit-attendance"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editAttendanceModal"
+                                onclick="loadAttendanceData(this)">
+                            Edit
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Edit Attendance Modal -->
+<div class="modal fade" id="editAttendanceModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Attendance</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" id="modalName" class="form-control" disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time In</label>
+                    <input type="time" id="modalTimeIn" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time Out</label>
+                    <input type="time" id="modalTimeOut" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select id="modalStatus" class="form-select">
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option>Late</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-success" onclick="saveAttendanceData()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentRow;
+
+    function loadAttendanceData(btn) {
+        currentRow = btn.closest("tr");
+        const cells = currentRow.cells;
+
+        document.getElementById("modalName").value = cells[1].textContent;
+        document.getElementById("modalTimeIn").value = cells[3].textContent;
+        document.getElementById("modalTimeOut").value = cells[4].textContent;
+        document.getElementById("modalStatus").value = cells[5].textContent;
+    }
+
+    function saveAttendanceData() {
+        if (!currentRow) return;
+
+        currentRow.cells[3].textContent = document.getElementById("modalTimeIn").value;
+        currentRow.cells[4].textContent = document.getElementById("modalTimeOut").value;
+        currentRow.cells[5].textContent = document.getElementById("modalStatus").value;
+
+        bootstrap.Modal.getInstance(document.getElementById("editAttendanceModal")).hide();
+        alert("Attendance updated.");
+    }
+
+    function filterAttendance() {
+        const name = document.getElementById("searchName").value.toLowerCase();
+        const company = document.getElementById("filterCompany").value;
+        const year = document.getElementById("filterYear").value;
+
+        document.querySelectorAll("#attendanceTable tbody tr").forEach(row => {
+            const rowName = row.cells[1].textContent.toLowerCase();
+            const rowCompany = row.cells[2].textContent;
+            const rowYear = "2025";
+
+            const visible =
+                rowName.includes(name) &&
+                (company === "" || rowCompany === company) &&
+                (year === "" || rowYear === year);
+
+            row.style.display = visible ? "" : "none";
+        });
+    }
+</script>

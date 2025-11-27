@@ -1,0 +1,125 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "REPORTS";
+}
+
+<div class="report-container px-4 py-3">
+    <h5 class="fw-bold mb-4">📁 ARCHIVE REPORTS</h5>
+
+    <!-- ARCHIVE FOLDERS -->
+    <div class="row g-3 mb-4">
+        @foreach (var year in new[] { "2020", "2021", "2022", "2023", "2024", "2025" })
+        {
+            <div class="col-md-2 col-sm-4 col-6">
+                <div class="card text-center border-0 shadow-sm folder-card" data-bs-toggle="collapse" data-bs-target="#folder-@year">
+                    <div class="card-body py-4">
+                        <i class="bi bi-folder-fill text-warning fs-1"></i>
+                        <h6 class="mt-2 fw-semibold text-muted">@year</h6>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- COLLAPSIBLE REPORT SECTIONS -->
+    @foreach (var year in new[] { "2020", "2021", "2022", "2023", "2024", "2025" })
+    {
+        <div class="collapse mb-4" id="folder-@year">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3">📊 Reports for @year</h6>
+
+                    <!-- STAT CARDS -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="card report-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted small mb-1">Total Students</h6>
+                                    <h4 class="fw-bold">@((new Random()).Next(800, 1500))</h4>
+                                    <i class="bi bi-people-fill report-icon text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card report-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted small mb-1">Active Students</h6>
+                                    <h4 class="fw-bold">@((new Random()).Next(400, 800))</h4>
+                                    <i class="bi bi-person-check-fill report-icon text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card report-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted small mb-1">Attendance Rate</h6>
+                                    <h4 class="fw-bold">@((new Random()).Next(80, 100))%</h4>
+                                    <i class="bi bi-graph-up report-icon text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card report-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted small mb-1">Reports Generated</h6>
+                                    <h4 class="fw-bold">@((new Random()).Next(30, 100))</h4>
+                                    <i class="bi bi-file-earmark-bar-graph report-icon text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Company</th>
+                                    <th>Attendance</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Cruz</td>
+                                    <td>TechSolutions Inc.</td>
+                                    <td>95%</td>
+                                    <td>@year-10-15</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Maria Lopez</td>
+                                    <td>PeopleFirst HR</td>
+                                    <td>89%</td>
+                                    <td>@year-08-21</td>
+                                    <td><span class="badge bg-secondary">Inactive</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Carlos Reyes</td>
+                                    <td>FinServe Corp.</td>
+                                    <td>97%</td>
+                                    <td>@year-09-02</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="text-end mt-3">
+                        <button class="btn btn-outline-secondary btn-sm me-2">
+                            <i class="bi bi-file-earmark-pdf"></i> Export PDF
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-printer"></i> Print
+                        </button>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
