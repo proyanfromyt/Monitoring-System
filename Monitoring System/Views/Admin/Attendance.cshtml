@@ -8,8 +8,8 @@
     <!-- Filters -->
     <div class="row g-3 mb-3">
         <div class="col-md-4">
-            <label class="fw-semibold small">Search by name</label>
-            <input class="form-control" id="searchName" placeholder="Type name..." onkeyup="filterAttendance()">
+            <label class="fw-semibold small">Name</label>
+            <input class="form-control" id="searchName" placeholder="Search by Last Name..." onkeyup="filterAttendance()">
         </div>
 
         <div class="col-md-4">
@@ -24,7 +24,8 @@
             <label class="fw-semibold small">School Year</label>
             <select class="form-select" id="filterYear" onchange="filterAttendance()">
                 <option value="">All Years</option>
-                <option>2025</option>
+                @* <option>2025</option> *@
+                
             </select>
         </div>
     </div>
